@@ -1,0 +1,173 @@
+@font-face{font-family:"Noto";src:url(../fonts/NotoSans-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"Noto";src:url(../fonts/NotoSans-Bold.ttf) format("truetype");font-weight:800;font-display:swap}
+:root{
+  --sky0:#0d1122;--sky1:#181e3a;--panel:#1b1e26;--panel2:#22262f;--line:#2f3542;--ink:#eef3f7;--mute:#a9b4c4;
+  --green:#2fb36b;--green-d:#1f7a49;--purple:#7b4fd6;--purple-d:#56359e;--orange:#c8761e;--pink:#f0a6d6;
+  --cyan:#4fd8ff;--gold:#ffd84d;--grass:#5ca84e;--grass-d:#2e5c34;--red:#e8452c;
+  --px:4px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:600 17px/1.55 "Noto",system-ui,sans-serif;color:var(--ink);background:var(--sky0)}
+img{image-rendering:pixelated}
+a{color:var(--cyan)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* piksel çerçeve: oyundaki koyu paneller gibi, köşeleri basamaklı */
+.pxbox{background:var(--panel);position:relative;
+  clip-path:polygon(0 var(--px),var(--px) var(--px),var(--px) 0,calc(100% - var(--px)) 0,calc(100% - var(--px)) var(--px),100% var(--px),100% calc(100% - var(--px)),calc(100% - var(--px)) calc(100% - var(--px)),calc(100% - var(--px)) 100%,var(--px) 100%,var(--px) calc(100% - var(--px)),0 calc(100% - var(--px)))}
+
+/* üst çubuk */
+header{position:sticky;top:0;z-index:20;background:rgba(13,17,34,.88);backdrop-filter:blur(6px);border-bottom:2px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:19px}
+.brand img{width:40px;height:40px;border-radius:9px;image-rendering:auto}
+header nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+header nav a{color:var(--mute);text-decoration:none;padding:8px 10px;border-radius:6px;font-size:15px}
+header nav a:hover{color:var(--ink);background:var(--panel2)}
+select.lang{font:inherit;font-size:15px;color:var(--ink);background:var(--panel2);border:2px solid var(--line);border-radius:6px;padding:6px 8px}
+@media(max-width:720px){header nav a{display:none}}
+
+/* düğmeler: oyundaki dolu, alt kenarı koyu düğmeler */
+.btn{display:inline-flex;align-items:center;gap:10px;font:800 18px "Noto",sans-serif;color:#fff;text-decoration:none;border:0;cursor:pointer;
+  padding:14px 22px;background:var(--green);box-shadow:inset 0 -5px 0 var(--green-d);
+  clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))}
+.btn:hover{filter:brightness(1.1)}
+.btn:active{transform:translateY(2px);box-shadow:inset 0 -3px 0 var(--green-d)}
+.btn.alt{background:var(--panel2);box-shadow:inset 0 -5px 0 #14171d}
+.btn[aria-disabled=true]{cursor:default}
+.btn .play{width:0;height:0;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.btn small{display:block;font-size:12px;font-weight:600;opacity:.85;line-height:1.1}
+
+/* kahraman alanı: gece gökyüzü + mor parıltı + çimen şeridi */
+.hero{position:relative;overflow:hidden;background:linear-gradient(var(--sky0),var(--sky1) 70%)}
+.stars{position:absolute;inset:0;pointer-events:none}
+.stars i{position:absolute;width:4px;height:4px;background:#8a96c8}
+.stars i.b{background:#d4dcf6}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;padding-top:56px;padding-bottom:210px}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.02;margin:0 0 14px;font-weight:800;letter-spacing:-.5px}
+.hero h1 span{color:var(--pink)}
+.hero p.lead{font-size:clamp(18px,2.2vw,22px);color:#cfd8e6;margin:0 0 26px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.badges span{font-size:14px;color:var(--mute);background:rgba(34,38,47,.8);border:2px solid var(--line);padding:4px 10px;border-radius:4px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-top:36px;padding-bottom:220px}}
+
+/* dokunulabilir kule */
+.tapzone{position:relative;display:flex;flex-direction:column;align-items:center;user-select:none;-webkit-user-select:none}
+.glow{position:absolute;left:50%;top:46%;width:440px;height:440px;transform:translate(-50%,-50%);pointer-events:none;
+  background:radial-gradient(circle,rgba(123,79,214,.42) 0 22%,rgba(108,72,196,.26) 22% 40%,rgba(90,60,170,.14) 40% 60%,transparent 60%)}
+.tower{position:relative;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tower:active .spr{transform:scale(.96,1.03)}
+.ring{position:absolute;left:50%;bottom:-6px;width:170px;height:46px;transform:translateX(-50%);border:4px solid var(--pink);border-radius:50%;opacity:.0;pointer-events:none}
+.tower:hover .ring,.tower:focus-visible .ring{opacity:.75}
+.tower.hit .ring{animation:ring .35s ease-out}
+@keyframes ring{from{opacity:1;transform:translateX(-50%) scale(.7)}to{opacity:0;transform:translateX(-50%) scale(1.25)}}
+.hud{margin-top:22px;display:flex;gap:10px;align-items:stretch}
+.hud .pxbox{padding:8px 14px;min-width:120px}
+.hud b{display:block;font-size:26px;line-height:1.1}
+.hud small{color:var(--mute);font-size:13px}
+.hud .lvl b{color:var(--pink);font-size:18px;padding-top:6px}
+.float{position:absolute;font-weight:800;font-size:24px;color:var(--pink);pointer-events:none;text-shadow:0 3px 0 #1a1824;animation:up .9s ease-out forwards}
+@keyframes up{to{transform:translateY(-90px);opacity:0}}
+.hint{margin-top:8px;color:var(--mute);font-size:14px}
+
+/* sprite şeritleri (oyundaki 24 kare, 12 fps) */
+.spr{display:block;background-repeat:no-repeat;image-rendering:pixelated;animation:play 2s steps(24) infinite;transition:transform .08s}
+@keyframes play{from{background-position:0 0}to{background-position:calc(var(--w) * -24) 0}}
+
+/* yükseklik: en uzun sprite (türbin 44 px x3 = 132) + çimen üstü 56 px + pay; yatayda taşanlar kesilir */
+.ground{position:absolute;left:0;right:0;bottom:0;height:210px;pointer-events:none}
+.ground{overflow:hidden}
+.ground .row{position:absolute;left:50%;transform:translateX(-50%);bottom:56px;display:flex;align-items:flex-end;gap:14px;width:max-content}
+.ground .row .spr,.step .art .spr{flex:none}
+.ground .grass{position:absolute;left:0;right:0;bottom:0;height:60px;background:var(--grass-d);border-top:8px solid var(--grass);
+  background-image:linear-gradient(90deg,transparent 0 50%,rgba(92,168,78,.35) 50% 100%);background-size:16px 8px;background-repeat:repeat-x;background-position:0 0}
+
+/* bölümler */
+section{padding:72px 0}
+section h2{font-size:clamp(28px,3.6vw,40px);margin:0 0 10px;font-weight:800;line-height:1.15}
+section p.sub{color:var(--mute);margin:0 0 30px;max-width:44em}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{padding:22px}
+.step .n{display:inline-grid;place-items:center;width:34px;height:34px;background:var(--purple);font-weight:800;margin-bottom:10px}
+.step h3{margin:0 0 6px;font-size:20px}
+.step p{margin:0;color:#c7d0dd}
+.step .art{height:96px;display:flex;align-items:flex-end;gap:10px;margin-bottom:14px}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat{padding:20px;display:flex;gap:16px;align-items:flex-start}
+.feat .ico{flex:none;width:64px;height:64px;display:grid;place-items:center}
+.feat .ico img{width:64px;height:64px}
+.feat h3{margin:0 0 4px;font-size:19px}
+.feat p{margin:0;color:#c7d0dd;font-size:16px}
+.c-green{background:var(--green)}.c-purple{background:var(--purple)}.c-orange{background:var(--orange)}.c-pink{background:#b8459a}.c-cyan{background:#2a7fa8}.c-red{background:#b5352a}
+@media(max-width:980px){.feats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.feats{grid-template-columns:1fr}}
+
+.band{background:var(--panel);border-block:2px solid var(--line)}
+.band .pxbox.feat{background:var(--panel2)}
+.shots{display:flex;gap:18px;overflow-x:auto;padding:6px 4px 18px;scroll-snap-type:x mandatory}
+.shots figure{margin:0;flex:none;width:250px;scroll-snap-align:start}
+.phone{background:#0a0c10;padding:8px;border:3px solid #3a404c;border-radius:26px}
+.phone img{display:block;width:100%;height:auto;border-radius:18px;image-rendering:auto;aspect-ratio:9/16;background:#14171d}
+.shots .open{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:26px}
+.shots .open:hover .phone{border-color:var(--pink)}
+.shots figcaption{margin-top:10px;color:var(--mute);font-size:15px;text-align:center}
+
+.final{text-align:center;position:relative;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky0))}
+.final img.icon{width:112px;height:112px;border-radius:24px;image-rendering:auto;margin-bottom:16px;box-shadow:0 0 0 4px #2c2f3a,0 0 60px rgba(123,79,214,.6)}
+.final p{color:#cfd8e6;max-width:36em;margin:0 auto 24px}
+
+footer{padding:28px 0 40px;color:var(--mute);font-size:14px;border-top:2px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+footer a{color:var(--mute)}
+
+/* tam ekran görüntüleyici */
+.lb{position:fixed;inset:0;z-index:100;display:none;background:rgba(6,8,16,.96);touch-action:pan-y pinch-zoom}
+.lb.on{display:flex;flex-direction:column}
+.lb .stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:56px 12px 8px}
+.lb img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:12px;image-rendering:auto;user-select:none;-webkit-user-drag:none}
+.lb .cap{text-align:center;color:#cfd8e6;padding:6px 16px 4px;font-size:16px}
+.lb .dots{display:flex;justify-content:center;gap:8px;padding:6px 0 calc(14px + env(safe-area-inset-bottom))}
+.lb .dots i{width:10px;height:10px;background:#3a404c}
+.lb .dots i.on{background:var(--pink)}
+.lb button.x,.lb button.nav{position:absolute;border:0;color:#fff;font:800 28px "Noto",sans-serif;background:rgba(34,38,47,.85);width:48px;height:48px;cursor:pointer;
+  clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))}
+.lb button.x{top:calc(8px + env(safe-area-inset-top));right:8px}
+.lb button.nav{top:50%;transform:translateY(-50%)}
+.lb button.prev{left:8px}.lb button.next{right:8px}
+@media(max-width:640px){.lb button.nav{display:none}.lb .stage{padding:60px 4px 4px}}
+body.lb-open{overflow:hidden}
+
+@media(prefers-reduced-motion:reduce){.spr{animation:none}.float,.tower.hit .ring{animation:none;opacity:0}html{scroll-behavior:auto}}
+
+/* yasal sayfalar (privacy.html, terms.html) */
+.legal-hero{position:relative;height:150px;overflow:hidden;background:linear-gradient(var(--sky0),var(--sky1));
+  background-image:radial-gradient(ellipse 50% 90% at 50% 100%,rgba(123,79,214,.35),transparent 70%),linear-gradient(var(--sky0),var(--sky1))}
+.legal-hero .ground{height:150px}
+.legal-hero .ground .row{bottom:52px}
+.legal-hero .ground .grass{height:56px}
+.legal-main{padding-top:0;padding-bottom:64px}
+.doc{padding-top:28px}
+.js .doc{display:none}
+.js .doc.on{display:block}
+.legal-head h1{font-size:clamp(30px,4.4vw,46px);font-weight:800;line-height:1.1;margin:0 0 6px}
+.legal-head .upd{color:var(--mute);margin:0 0 26px;font-size:15px}
+.legal-grid{display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:start}
+.toc{padding:18px 18px 14px;position:sticky;top:84px}
+.toc b{display:block;color:var(--pink);font-size:14px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.toc ol{margin:0;padding:0;list-style:none;counter-reset:t}
+.toc li{counter-increment:t}
+.toc a{display:flex;gap:8px;color:#c7d0dd;text-decoration:none;font-size:15px;padding:5px 6px;border-radius:4px;line-height:1.3}
+.toc a::before{content:counter(t);color:var(--mute);min-width:1.4em}
+.toc a:hover{background:var(--panel2);color:var(--ink)}
+.legal-body{display:flex;flex-direction:column;gap:12px}
+.lsec{padding:18px 22px;scroll-margin-top:84px}
+.lsec h3{display:flex;align-items:center;gap:12px;margin:0 0 8px;font-size:20px;line-height:1.25}
+.lsec h3 .n{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;background:var(--purple);font-size:15px}
+.lsec p{margin:0;color:#d3dbe7;overflow-wrap:anywhere}
+.lsec:target{outline:3px solid var(--pink);outline-offset:-3px}
+@media(max-width:860px){.legal-grid{grid-template-columns:1fr}.toc{position:static}.legal-hero{height:150px}}

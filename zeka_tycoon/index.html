@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zeka AI Tycoon</title>
+<meta name="description" content="Veri merkezleri kur, soğut, büyüt: dokun ve yapay zeka imparatorluğunu yönet!">
+<meta property="og:title" content="Zeka AI Tycoon">
+<meta property="og:description" content="Build, cool and grow data centers: tap your way to an AI empire!">
+<meta property="og:image" content="img/hero.png">
+<meta name="theme-color" content="#0d1122">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/icon.png" alt="">Zeka AI Tycoon</a>
+    <nav aria-label="menu">
+      <a href="#how" data-t="nav_how"></a>
+      <a href="#features" data-t="nav_features"></a>
+      <a href="#screens" data-t="nav_screens"></a>
+      <label class="sr" for="lang" style="position:absolute;left:-9999px" data-t="lang_label"></label>
+      <select id="lang" class="lang">
+        <option value="tr">Türkçe</option><option value="en">English</option><option value="es">Español</option>
+        <option value="pt">Português</option><option value="ru">Русский</option>
+      </select>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <div class="stars" id="stars"></div>
+  <div class="wrap">
+    <div>
+      <h1 data-t="hero_title" data-html></h1>
+      <p class="lead" data-t="hero_lead"></p>
+      <div class="cta">
+        <a class="btn play-link" id="playBtn" href="#"><span class="play"></span><span><small data-t="play_small"></small><span data-t="play_big"></span></span></a>
+        <a class="btn alt" href="#screens" data-t="see_screens"></a>
+      </div>
+      <div class="badges"><span data-t="b_free"></span><span data-t="b_offline"></span><span data-t="b_langs"></span></div>
+    </div>
+    <div class="tapzone">
+      <div class="glow"></div>
+      <button class="tower" id="tower" type="button" data-t-aria="tap_aria">
+        <span class="spr" id="towerSpr"></span><span class="ring"></span>
+      </button>
+      <div class="hud">
+        <div class="pxbox"><b id="ap">0</b><small data-t="ap_label"></small></div>
+        <div class="pxbox lvl"><b id="lvl"></b><small data-t="lvl_label"></small></div>
+      </div>
+      <div class="hint" data-t="tap_hint"></div>
+    </div>
+  </div>
+  <div class="ground"><div class="row" id="groundRow"></div><div class="grass"></div></div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2 data-t="how_title"></h2>
+    <p class="sub" data-t="how_sub"></p>
+    <div class="steps">
+      <div class="step pxbox"><div class="art" data-sprites="dc3,dc4"></div><span class="n">1</span><h3 data-t="s1_t"></h3><p data-t="s1_p"></p></div>
+      <div class="step pxbox"><div class="art" data-sprites="cooler4,dc4fire"></div><span class="n">2</span><h3 data-t="s2_t"></h3><p data-t="s2_p"></p></div>
+      <div class="step pxbox"><div class="art" data-sprites="solar,turbine,campus3"></div><span class="n">3</span><h3 data-t="s3_t"></h3><p data-t="s3_p"></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="band">
+  <div class="wrap">
+    <h2 data-t="feat_title"></h2>
+    <p class="sub" data-t="feat_sub"></p>
+    <div class="feats">
+      <div class="feat pxbox"><div class="ico pxbox c-green"><img src="img/ui_build.png" alt=""></div><div><h3 data-t="f1_t"></h3><p data-t="f1_p"></p></div></div>
+      <div class="feat pxbox"><div class="ico pxbox c-purple"><img src="img/ui_research.png" alt=""></div><div><h3 data-t="f2_t"></h3><p data-t="f2_p"></p></div></div>
+      <div class="feat pxbox"><div class="ico pxbox c-orange"><img src="img/ui_quests.png" alt=""></div><div><h3 data-t="f3_t"></h3><p data-t="f3_p"></p></div></div>
+      <div class="feat pxbox"><div class="ico pxbox c-pink"><img src="img/ui_sell.png" alt=""></div><div><h3 data-t="f4_t"></h3><p data-t="f4_p"></p></div></div>
+      <div class="feat pxbox"><div class="ico pxbox c-cyan"><span class="spr" data-sprite="fusion" data-scale="2"></span></div><div><h3 data-t="f5_t"></h3><p data-t="f5_p"></p></div></div>
+      <div class="feat pxbox"><div class="ico pxbox c-red"><span class="spr" data-sprite="solar" data-scale="2"></span></div><div><h3 data-t="f6_t"></h3><p data-t="f6_p"></p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <h2 data-t="shots_title"></h2>
+    <p class="sub" data-t="shots_sub"></p>
+    <div class="shots" id="shots"></div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <img class="icon" src="img/icon.png" alt="Zeka AI Tycoon">
+    <h2 data-t="final_title"></h2>
+    <p data-t="final_p"></p>
+    <a class="btn play-link" href="#"><span class="play"></span><span><small data-t="play_small"></small><span data-t="play_big"></span></span></a>
+  </div>
+</section>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <button class="x" type="button" id="lbClose">×</button>
+  <button class="nav prev" type="button" id="lbPrev">‹</button>
+  <button class="nav next" type="button" id="lbNext">›</button>
+  <div class="stage" id="lbStage"><img id="lbImg" alt=""></div>
+  <div class="cap" id="lbCap"></div>
+  <div class="dots" id="lbDots"></div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Zeka AI Tycoon</span>
+    <a href="privacy.html" id="privacyLink" data-t="privacy"></a>
+    <a href="terms.html" id="termsLink" data-t="terms"></a>
+    <span data-t="footer_note"></span>
+  </div>
+</footer>
+
+<script>
+// Play Store'da yayına girince LIVE = true yap: düğmeler mağaza sayfasına gider.
+const LIVE = false;
+const PLAY_URL = "https://play.google.com/store/apps/details?id=app.ainu.game.zekatycoon";
+
+// Sprite şeritleri (landing/tools/make_assets.py üretir): genişlik, yükseklik, kare sayısı
+const SPR = {"dc4":{"w":18,"h":41,"n":24},"cooler4":{"w":19,"h":27,"n":24},"turbine":{"w":25,"h":44,"n":24},"solar":{"w":18,"h":23,"n":24},"campus3":{"w":18,"h":28,"n":24},"dc3":{"w":18,"h":39,"n":24},"fusion":{"w":21,"h":20,"n":24},"dc4fire":{"w":19,"h":63,"n":24}};
+
+const T = {
+tr:{lb_close:"Kapat",lb_prev:"Önceki",lb_next:"Sonraki",nav_how:"Nasıl oynanır",nav_features:"Özellikler",nav_screens:"Ekranlar",lang_label:"Dil",
+ hero_title:"Yapay zeka şirketini <span>sıfırdan</span> kur",
+ hero_lead:"Veri merkezlerine dokun, AI puanı üret, sunucularını soğut ve modelini kural motorundan süper zekaya taşı.",
+ play_small:"Yakında",play_big:"Google Play'de",play_small_live:"Hemen indir",play_big_live:"Google Play'den",see_screens:"Ekranları gör",
+ b_free:"Ücretsiz",b_offline:"İnternetsiz oynanır",b_langs:"5 dil",
+ tap_aria:"Veri merkezine dokun",ap_label:"AI puanı",lvl_label:"Model seviyesi",tap_hint:"Kuleye dokun: oyundaki gibi her dokunuş AI puanı üretir.",
+ levels:["Başlangıç","Kural Motoru","Sohbet Botu","Asistan","Çevirmen","Kodlayıcı","Uzman","Araştırmacı","Ajan","AGI","Süperzekâ"],
+ how_title:"Dokun, soğut, büyü",how_sub:"Küçük bir sunucu odasıyla başlarsın; her karar üssünün nasıl büyüyeceğini belirler.",
+ s1_t:"Dokun ve üret",s1_p:"Veri merkezlerine dokun, AI puanını sat, kazancınla yeni binalar kur. Sen yokken de üretim sürer.",
+ s2_t:"Sunucuları soğut",s2_p:"Veri merkezleri ısınır. Yanlarına soğutucu kurmazsan aşırı ısınan sunucular yangın çıkarır.",
+ s3_t:"Şebekeni kur",s3_p:"Güneş, rüzgar ve santrallerle enerjini büyüt; kampüslerde bilgi üret, araştırmaya yatır.",
+ feat_title:"Her oturumda bir adım daha",feat_sub:"Kısa molalarda oynanır, uzun vadede derinleşir.",
+ f1_t:"Planla ve inşa et",f1_p:"Veri merkezi, soğutucu, santral ve kampüs: her binanın yeri önemli.",
+ f2_t:"30'dan fazla araştırma",f2_p:"Enerji, soğutma, bilgi, veri merkezi ve verim dallarında yeni nesil binalar.",
+ f3_t:"Görevler ve günlük ödüller",f3_p:"Görev zinciri, günlük takvim ve ısı dalgası, viral demo gibi sürpriz olaylar.",
+ f4_t:"Sat ve yatırım yap",f4_p:"AI puanını ne zaman satacağına sen karar ver; fiyat modelin geliştikçe artar.",
+ f5_t:"Yeni Mimari",f5_p:"Sıfırla, kalıcı Atılım puanları kazan ve her seferinde daha güçlü dön.",
+ f6_t:"Yeni bölgeler",f6_p:"Göl kıyısı, kuzey dağları, güney çölü: her arazinin kendi avantajı var.",
+ shots_title:"Oyundan ekranlar",shots_sub:"Hepsi oyunun kendisinden; görüntüler seçtiğin dilde.",
+ shot_caps:["Üssün büyüdükçe şehir doluyor","Her binayı yükselt","İnşa menüsü","Araştırma ağacı","Görevler ve günlük ödül"],
+ final_title:"Zeka yarışı başlıyor",final_p:"Sunucularını ısıt, şebekeni kur, modelini eğit. Zeka AI Tycoon yakında Google Play'de.",
+ final_p_live:"Sunucularını ısıt, şebekeni kur, modelini eğit. Zeka AI Tycoon şimdi Google Play'de.",
+ privacy:"Gizlilik politikası",terms:"Kullanım şartları",footer_note:"Android için piksel sanat tycoon oyunu."},
+en:{lb_close:"Close",lb_prev:"Previous",lb_next:"Next",nav_how:"How to play",nav_features:"Features",nav_screens:"Screens",lang_label:"Language",
+ hero_title:"Build your AI company <span>from scratch</span>",
+ hero_lead:"Tap data centers, make AI points, keep your servers cool and take your model from a rule engine to superintelligence.",
+ play_small:"Coming soon",play_big:"on Google Play",play_small_live:"Get it on",play_big_live:"Google Play",see_screens:"See screens",
+ b_free:"Free",b_offline:"Plays offline",b_langs:"5 languages",
+ tap_aria:"Tap the data center",ap_label:"AI points",lvl_label:"Model tier",tap_hint:"Tap the tower: just like in the game, every tap makes AI points.",
+ levels:["Start","Rule Engine","Chatbot","Assistant","Translator","Coder","Expert","Researcher","Agent","AGI","Superintelligence"],
+ how_title:"Tap, cool, grow",how_sub:"You start with a tiny server room; every choice shapes how your base grows.",
+ s1_t:"Tap and produce",s1_p:"Tap data centers, sell your AI points and spend the money on new buildings. Production keeps going while you're away.",
+ s2_t:"Keep servers cool",s2_p:"Data centers run hot. Without coolers next to them, overheating servers catch fire.",
+ s3_t:"Build your grid",s3_p:"Grow your power with solar, wind and power plants; campuses make the knowledge that drives research.",
+ feat_title:"One more step every session",feat_sub:"Plays in short breaks, goes deep over time.",
+ f1_t:"Plan and build",f1_p:"Data centers, coolers, power plants and campuses: where you put each one matters.",
+ f2_t:"30+ research nodes",f2_p:"New building generations across energy, cooling, knowledge, data center and efficiency branches.",
+ f3_t:"Quests and daily rewards",f3_p:"A quest chain, a daily calendar and surprise events like heatwaves and viral demos.",
+ f4_t:"Sell and invest",f4_p:"You decide when to sell your AI points; the price rises as your model improves.",
+ f5_t:"New Architecture",f5_p:"Reset, earn permanent Breakthrough points and come back stronger every time.",
+ f6_t:"New regions",f6_p:"Lakeshore, northern mountains, southern desert: each region has its own perks.",
+ shots_title:"Screens from the game",shots_sub:"All taken from the game itself, in the language you picked.",
+ shot_caps:["Your city grows with your base","Upgrade every building","Build menu","Research tree","Quests and daily rewards"],
+ final_title:"The intelligence race is on",final_p:"Heat up your servers, build your grid, train your model. Zeka AI Tycoon is coming soon to Google Play.",
+ final_p_live:"Heat up your servers, build your grid, train your model. Zeka AI Tycoon is out now on Google Play.",
+ privacy:"Privacy policy",terms:"Terms of use",footer_note:"A pixel-art tycoon game for Android."},
+es:{lb_close:"Cerrar",lb_prev:"Anterior",lb_next:"Siguiente",nav_how:"Cómo se juega",nav_features:"Características",nav_screens:"Capturas",lang_label:"Idioma",
+ hero_title:"Crea tu empresa de IA <span>desde cero</span>",
+ hero_lead:"Toca los centros de datos, genera puntos de IA, mantén frescos tus servidores y lleva tu modelo de un motor de reglas a la superinteligencia.",
+ play_small:"Próximamente",play_big:"en Google Play",play_small_live:"Disponible en",play_big_live:"Google Play",see_screens:"Ver capturas",
+ b_free:"Gratis",b_offline:"Se juega sin conexión",b_langs:"5 idiomas",
+ tap_aria:"Toca el centro de datos",ap_label:"Puntos de IA",lvl_label:"Nivel del modelo",tap_hint:"Toca la torre: como en el juego, cada toque genera puntos de IA.",
+ levels:["Inicio","Motor de reglas","Chatbot","Asistente","Traductor","Programador","Experto","Investigador","Agente","IAG","Superinteligencia"],
+ how_title:"Toca, enfría, crece",how_sub:"Empiezas con una pequeña sala de servidores; cada decisión define cómo crece tu base.",
+ s1_t:"Toca y produce",s1_p:"Toca los centros de datos, vende tus puntos de IA e invierte en nuevos edificios. La producción sigue mientras no juegas.",
+ s2_t:"Enfría los servidores",s2_p:"Los centros de datos se calientan. Sin refrigeradores al lado, los servidores sobrecalentados se incendian.",
+ s3_t:"Construye tu red",s3_p:"Amplía tu energía con paneles solares, aerogeneradores y centrales; los campus producen el conocimiento que impulsa la investigación.",
+ feat_title:"Un paso más en cada partida",feat_sub:"Se juega en pausas cortas y gana profundidad con el tiempo.",
+ f1_t:"Planifica y construye",f1_p:"Centros de datos, refrigeradores, centrales y campus: dónde colocas cada uno importa.",
+ f2_t:"Más de 30 investigaciones",f2_p:"Nuevas generaciones de edificios en energía, refrigeración, conocimiento, centros de datos y eficiencia.",
+ f3_t:"Misiones y premios diarios",f3_p:"Cadena de misiones, calendario diario y eventos sorpresa como olas de calor y demos virales.",
+ f4_t:"Vende e invierte",f4_p:"Tú decides cuándo vender tus puntos de IA; el precio sube a medida que mejora tu modelo.",
+ f5_t:"Nueva arquitectura",f5_p:"Reinicia, gana puntos de avance permanentes y vuelve más fuerte cada vez.",
+ f6_t:"Nuevas regiones",f6_p:"Orilla del lago, montañas del norte, desierto del sur: cada región tiene sus ventajas.",
+ shots_title:"Capturas del juego",shots_sub:"Todas tomadas del propio juego, en el idioma que elegiste.",
+ shot_caps:["Tu ciudad crece con tu base","Mejora cada edificio","Menú de construcción","Árbol de investigación","Misiones y premios diarios"],
+ final_title:"Empieza la carrera de la inteligencia",final_p:"Calienta tus servidores, construye tu red, entrena tu modelo. Zeka AI Tycoon llega pronto a Google Play.",
+ final_p_live:"Calienta tus servidores, construye tu red, entrena tu modelo. Zeka AI Tycoon ya está en Google Play.",
+ privacy:"Política de privacidad",terms:"Condiciones de uso",footer_note:"Un juego tycoon en pixel art para Android."},
+pt:{lb_close:"Fechar",lb_prev:"Anterior",lb_next:"Próxima",nav_how:"Como jogar",nav_features:"Recursos",nav_screens:"Telas",lang_label:"Idioma",
+ hero_title:"Monte sua empresa de IA <span>do zero</span>",
+ hero_lead:"Toque nos data centers, gere pontos de IA, mantenha seus servidores frescos e leve seu modelo de um motor de regras à superinteligência.",
+ play_small:"Em breve",play_big:"no Google Play",play_small_live:"Disponível no",play_big_live:"Google Play",see_screens:"Ver telas",
+ b_free:"Grátis",b_offline:"Funciona offline",b_langs:"5 idiomas",
+ tap_aria:"Toque no data center",ap_label:"Pontos de IA",lvl_label:"Nível do modelo",tap_hint:"Toque na torre: como no jogo, cada toque gera pontos de IA.",
+ levels:["Início","Motor de regras","Chatbot","Assistente","Tradutor","Programador","Especialista","Pesquisador","Agente","IAG","Superinteligência"],
+ how_title:"Toque, resfrie, cresça",how_sub:"Você começa com uma pequena sala de servidores; cada escolha define como sua base cresce.",
+ s1_t:"Toque e produza",s1_p:"Toque nos data centers, venda seus pontos de IA e invista em novos prédios. A produção continua enquanto você está fora.",
+ s2_t:"Resfrie os servidores",s2_p:"Data centers esquentam. Sem resfriadores ao lado, servidores superaquecidos pegam fogo.",
+ s3_t:"Monte sua rede",s3_p:"Aumente sua energia com painéis solares, turbinas eólicas e usinas; os campi produzem o conhecimento que move a pesquisa.",
+ feat_title:"Um passo a mais a cada sessão",feat_sub:"Dá para jogar em pausas curtas e fica mais profundo com o tempo.",
+ f1_t:"Planeje e construa",f1_p:"Data centers, resfriadores, usinas e campi: onde você coloca cada um faz diferença.",
+ f2_t:"Mais de 30 pesquisas",f2_p:"Novas gerações de prédios em energia, resfriamento, conhecimento, data centers e eficiência.",
+ f3_t:"Missões e prêmios diários",f3_p:"Sequência de missões, calendário diário e eventos surpresa como ondas de calor e demos virais.",
+ f4_t:"Venda e invista",f4_p:"Você decide quando vender seus pontos de IA; o preço sobe conforme seu modelo evolui.",
+ f5_t:"Nova arquitetura",f5_p:"Reinicie, ganhe pontos de avanço permanentes e volte mais forte a cada vez.",
+ f6_t:"Novas regiões",f6_p:"Beira do lago, montanhas do norte, deserto do sul: cada região tem suas vantagens.",
+ shots_title:"Telas do jogo",shots_sub:"Todas tiradas do próprio jogo, no idioma que você escolheu.",
+ shot_caps:["Sua cidade cresce com sua base","Melhore cada prédio","Menu de construção","Árvore de pesquisa","Missões e prêmios diários"],
+ final_title:"A corrida da inteligência começou",final_p:"Aqueça seus servidores, monte sua rede, treine seu modelo. Zeka AI Tycoon chega em breve ao Google Play.",
+ final_p_live:"Aqueça seus servidores, monte sua rede, treine seu modelo. Zeka AI Tycoon já está no Google Play.",
+ privacy:"Política de privacidade",terms:"Termos de uso",footer_note:"Um jogo tycoon em pixel art para Android."},
+ru:{lb_close:"Закрыть",lb_prev:"Назад",lb_next:"Далее",nav_how:"Как играть",nav_features:"Возможности",nav_screens:"Скриншоты",lang_label:"Язык",
+ hero_title:"Создайте ИИ-компанию <span>с нуля</span>",
+ hero_lead:"Нажимайте на дата-центры, получайте очки ИИ, охлаждайте серверы и ведите модель от движка правил до сверхразума.",
+ play_small:"Скоро",play_big:"в Google Play",play_small_live:"Доступно в",play_big_live:"Google Play",see_screens:"Скриншоты",
+ b_free:"Бесплатно",b_offline:"Без интернета",b_langs:"5 языков",
+ tap_aria:"Нажмите на дата-центр",ap_label:"Очки ИИ",lvl_label:"Уровень модели",tap_hint:"Нажимайте на башню: как в игре, каждое нажатие даёт очки ИИ.",
+ levels:["Старт","Движок правил","Чат-бот","Ассистент","Переводчик","Программист","Эксперт","Учёный","Агент","СИИ","Сверхразум"],
+ how_title:"Нажимай, охлаждай, расти",how_sub:"Вы начинаете с маленькой серверной; каждое решение определяет, как растёт база.",
+ s1_t:"Нажимайте и производите",s1_p:"Нажимайте на дата-центры, продавайте очки ИИ и стройте новые здания. Производство идёт, даже когда вас нет.",
+ s2_t:"Охлаждайте серверы",s2_p:"Дата-центры нагреваются. Без охладителей рядом перегретые серверы загораются.",
+ s3_t:"Стройте энергосеть",s3_p:"Наращивайте энергию солнцем, ветром и электростанциями; кампусы производят знания для исследований.",
+ feat_title:"Каждый сеанс — ещё один шаг",feat_sub:"Играется в короткие перерывы и раскрывается со временем.",
+ f1_t:"Планируйте и стройте",f1_p:"Дата-центры, охладители, электростанции и кампусы: важно, где стоит каждое здание.",
+ f2_t:"Более 30 исследований",f2_p:"Новые поколения зданий в ветках энергии, охлаждения, знаний, дата-центров и эффективности.",
+ f3_t:"Задания и ежедневные награды",f3_p:"Цепочка заданий, ежедневный календарь и неожиданные события: жара, вирусное демо.",
+ f4_t:"Продавайте и вкладывайте",f4_p:"Вы решаете, когда продавать очки ИИ; цена растёт вместе с вашей моделью.",
+ f5_t:"Новая архитектура",f5_p:"Сбросьте прогресс, получите постоянные очки прорыва и возвращайтесь сильнее.",
+ f6_t:"Новые регионы",f6_p:"Берег озера, северные горы, южная пустыня: у каждого региона свои преимущества.",
+ shots_title:"Скриншоты игры",shots_sub:"Все сняты в самой игре, на выбранном вами языке.",
+ shot_caps:["Город растёт вместе с базой","Улучшайте каждое здание","Меню строительства","Дерево исследований","Задания и ежедневные награды"],
+ final_title:"Гонка интеллекта начинается",final_p:"Разогрейте серверы, постройте сеть, обучите модель. Zeka AI Tycoon скоро в Google Play.",
+ final_p_live:"Разогрейте серверы, постройте сеть, обучите модель. Zeka AI Tycoon уже в Google Play.",
+ privacy:"Политика конфиденциальности",terms:"Условия использования",footer_note:"Пиксельный тайкун для Android."}
+};
+const SHOT_IDS = [1, 2, 3, 4, 6];
+const LANGS = Object.keys(T);
+
+function sprite(el, name, scale) {
+  const s = SPR[name];
+  el.style.setProperty("--w", (s.w * scale) + "px");
+  el.style.width = (s.w * scale) + "px";
+  el.style.height = (s.h * scale) + "px";
+  el.style.backgroundImage = `url(img/${name}.png)`;
+  el.style.backgroundSize = `${s.w * scale * s.n}px ${s.h * scale}px`;
+  el.style.animationDelay = (-Math.random() * 2).toFixed(2) + "s";
+}
+
+// yıldızlar: sabit tohumla (her açılışta aynı gökyüzü)
+(function stars() {
+  const box = document.getElementById("stars");
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 70; i++) {
+    const s = document.createElement("i");
+    s.style.left = (rnd() * 100).toFixed(2) + "%";
+    s.style.top = (rnd() * 70).toFixed(2) + "%";
+    if (rnd() < 0.3) s.className = "b";
+    box.appendChild(s);
+  }
+})();
+
+// zemindeki bina sırası ve diğer spritelar
+(function buildings() {
+  const row = document.getElementById("groundRow");
+  const list = ["solar","campus3","cooler4","dc3","turbine","cooler4","dc4","cooler4","dc3","turbine","cooler4","dc4","campus3","solar"];
+  for (const n of list) { const e = document.createElement("span"); e.className = "spr"; sprite(e, n, 3); row.appendChild(e); }
+  sprite(document.getElementById("towerSpr"), "dc4", 6);
+  document.querySelectorAll("[data-sprites]").forEach(box => {
+    for (const n of box.dataset.sprites.split(",")) {
+      const e = document.createElement("span"); e.className = "spr";
+      sprite(e, n, SPR[n].h > 50 ? 1.5 : 2); box.appendChild(e);
+    }
+  });
+  document.querySelectorAll("[data-sprite]").forEach(e => sprite(e, e.dataset.sprite, +e.dataset.scale));
+})();
+
+// dil
+let lang = "tr";
+function pickLang() {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (LANGS.includes(q)) return q;
+  try { const s = localStorage.getItem("zat_lang"); if (LANGS.includes(s)) return s; } catch (e) {}
+  for (const l of navigator.languages || [navigator.language || "en"]) {
+    const k = l.slice(0, 2).toLowerCase();
+    if (LANGS.includes(k)) return k;
+  }
+  return "en";
+}
+function applyLang(l) {
+  lang = l;
+  const t = T[l];
+  document.documentElement.lang = l;
+  document.getElementById("lang").value = l;
+  document.querySelectorAll("[data-t]").forEach(el => {
+    let key = el.dataset.t;
+    if (LIVE && t[key + "_live"]) key += "_live";
+    if (el.hasAttribute("data-html")) el.innerHTML = t[key]; else el.textContent = t[key];
+  });
+  document.querySelectorAll("[data-t-aria]").forEach(el => el.setAttribute("aria-label", t[el.dataset.tAria]));
+  document.querySelector('meta[name=description]').content = t.hero_lead;
+  document.getElementById("privacyLink").href = "privacy.html#" + l;
+  document.getElementById("termsLink").href = "terms.html#" + l;
+  const box = document.getElementById("shots");
+  box.innerHTML = "";
+  SHOT_IDS.forEach((id, i) => {
+    const f = document.createElement("figure");
+    f.innerHTML = `<button class="open" type="button"><div class="phone"><img loading="lazy" width="540" height="960" src="img/shot_${l}_${id}.webp" alt=""></div></button><figcaption></figcaption>`;
+    f.querySelector(".open").addEventListener("click", () => openLb(i));
+    f.querySelector("img").alt = t.shot_caps[i];
+    f.querySelector("figcaption").textContent = t.shot_caps[i];
+    box.appendChild(f);
+  });
+  [["lbClose","lb_close"],["lbPrev","lb_prev"],["lbNext","lb_next"]].forEach(([id, k]) => document.getElementById(id).setAttribute("aria-label", T[l][k]));
+  if (lbOn) showLb(lbIdx);
+  updateHud();
+}
+document.getElementById("lang").addEventListener("change", e => {
+  try { localStorage.setItem("zat_lang", e.target.value); } catch (err) {}
+  applyLang(e.target.value);
+});
+
+// Play düğmeleri
+document.querySelectorAll(".play-link").forEach(a => {
+  if (LIVE) { a.href = PLAY_URL; a.rel = "noopener"; }
+  else { a.setAttribute("aria-disabled", "true"); a.addEventListener("click", e => e.preventDefault()); }
+});
+
+// dokunma: oyundaki gibi +AP, eşiklerde model seviyesi atlar
+let ap = 0, per = 1;
+const STEPS = [0, 10, 30, 70, 140, 260, 450, 750, 1200, 1900, 3000];
+function tier() { let i = 0; while (i + 1 < STEPS.length && ap >= STEPS[i + 1]) i++; return i; }
+function fmt(n) { return n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "K" : String(n); }
+function updateHud() {
+  document.getElementById("ap").textContent = fmt(ap);
+  document.getElementById("lvl").textContent = T[lang].levels[tier()];
+}
+const tower = document.getElementById("tower");
+tower.addEventListener("pointerdown", e => {
+  const before = tier();
+  ap += per;
+  if (tier() > before) per = tier() + 1;
+  updateHud();
+  tower.classList.remove("hit"); void tower.offsetWidth; tower.classList.add("hit");
+  const r = tower.getBoundingClientRect();
+  const f = document.createElement("span");
+  f.className = "float";
+  f.textContent = "+" + (tier() > before ? per - 1 : per) + " AP";
+  const x = (e.clientX || r.left + r.width / 2) - r.left - 30 + (Math.random() * 30 - 15);
+  const y = (e.clientY || r.top + r.height / 3) - r.top - 30;
+  f.style.left = x + "px"; f.style.top = y + "px";
+  tower.appendChild(f);
+  setTimeout(() => f.remove(), 950);
+});
+tower.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tower.dispatchEvent(new PointerEvent("pointerdown")); } });
+
+// tam ekran görüntüleyici: dokun aç, kaydır/oklar ile geç, X / Esc / boşluk / geri tuşu ile kapat
+const lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg");
+let lbOn = false, lbIdx = 0, lastFocus = null;
+function showLb(i) {
+  lbIdx = (i + SHOT_IDS.length) % SHOT_IDS.length;
+  lbImg.src = `img/shot_${lang}_${SHOT_IDS[lbIdx]}_full.webp`;
+  lbImg.alt = T[lang].shot_caps[lbIdx];
+  document.getElementById("lbCap").textContent = T[lang].shot_caps[lbIdx];
+  document.getElementById("lbDots").innerHTML = SHOT_IDS.map((_, k) => `<i class="${k === lbIdx ? "on" : ""}"></i>`).join("");
+  const nx = new Image(); nx.src = `img/shot_${lang}_${SHOT_IDS[(lbIdx + 1) % SHOT_IDS.length]}_full.webp`;   // sonrakini önceden yükle
+}
+function openLb(i) {
+  lastFocus = document.activeElement;
+  lbOn = true; showLb(i);
+  lb.classList.add("on"); document.body.classList.add("lb-open");
+  history.pushState({lb: 1}, "");          // telefonda geri tuşu görüntüleyiciyi kapatsın
+  document.getElementById("lbClose").focus();
+}
+function closeLb(fromHistory) {
+  if (!lbOn) return;
+  lbOn = false;
+  lb.classList.remove("on"); document.body.classList.remove("lb-open");
+  if (!fromHistory && history.state && history.state.lb) history.back();
+  if (lastFocus) lastFocus.focus();
+}
+window.addEventListener("popstate", () => closeLb(true));
+document.getElementById("lbClose").addEventListener("click", () => closeLb());
+document.getElementById("lbPrev").addEventListener("click", e => { e.stopPropagation(); showLb(lbIdx - 1); });
+document.getElementById("lbNext").addEventListener("click", e => { e.stopPropagation(); showLb(lbIdx + 1); });
+document.getElementById("lbStage").addEventListener("click", e => { if (e.target !== lbImg) closeLb(); });
+document.addEventListener("keydown", e => {
+  if (!lbOn) return;
+  if (e.key === "Escape") closeLb();
+  else if (e.key === "ArrowRight") showLb(lbIdx + 1);
+  else if (e.key === "ArrowLeft") showLb(lbIdx - 1);
+});
+let sx = null, sy = 0;
+lb.addEventListener("touchstart", e => { if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } else sx = null; }, {passive: true});
+lb.addEventListener("touchend", e => {
+  if (sx === null) return;
+  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) showLb(lbIdx + (dx < 0 ? 1 : -1));
+  else if (dy > 90 && Math.abs(dy) > Math.abs(dx) * 1.5) closeLb();   // aşağı çekince kapanır
+  sx = null;
+}, {passive: true});
+
+applyLang(pickLang());
+</script>
+</body>
+</html>

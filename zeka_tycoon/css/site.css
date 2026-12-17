@@ -99,13 +99,11 @@ section p.sub{color:var(--mute);margin:0 0 30px;max-width:44em}
 
 .feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .feat{padding:20px;display:flex;gap:16px;align-items:flex-start}
-.feat .ico{flex:none;width:72px;height:72px;display:grid;place-items:center}
+.feat .ico{flex:none;width:64px;height:64px;display:grid;place-items:center}
 .feat .ico img{width:64px;height:64px}
 .feat h3{margin:0 0 4px;font-size:19px}
 .feat p{margin:0;color:#c7d0dd;font-size:16px}
-/* oyundaki sağ şerit kutusu (Style.STRIP, kayrak mavisi); ikonlar oyunla aynı piksel, ×3 */
-.feat .ico.tile{background:#2e3d52;width:72px;height:72px}
-.feat .ico.tile img{width:48px;height:48px}
+.c-green{background:var(--green)}.c-purple{background:var(--purple)}.c-orange{background:var(--orange)}.c-pink{background:#b8459a}.c-cyan{background:#2a7fa8}.c-red{background:#b5352a}
 @media(max-width:980px){.feats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.feats{grid-template-columns:1fr}}
 
